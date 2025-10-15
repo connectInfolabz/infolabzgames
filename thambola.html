@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>INFOLABZ Diwali Celebration | Digital Tambola</title>
+    <style>
+        /* Basic Styling */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: #0b3d91;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            background: white;
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 91, 187, 0.15);
+        }
+
+        header img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            color: #007bff;
+            margin: 10px 0 4px 0;
+        }
+
+        header h2 {
+            font-size: 1.1em;
+            color: #004aad;
+            margin: 0;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        #called-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #004aad;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        /* Board */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(10, 2fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 1500px;
+        }
+
+        .cell {
+            padding: 15px 0;
+            border-radius: 15px;
+            background: #ffffff;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #004aad;
+            box-shadow: 1px 3px 6px rgba(0, 88, 189, 0.445);
+            transition: all 0.2s ease;
+        }
+
+        .cell:hover {
+            background: #e8f0ff;
+            transform: scale(1.09);
+        }
+
+        .cell.active {
+            background: #007bff;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        button {
+            background: #007bff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 2em;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            transition: 0.25s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.95em;
+            color: #004aad;
+            background: #ffffff;
+            box-shadow: 0 -4px 12px rgba(0, 91, 187, 0.15);
+        }
+
+        .footer span {
+            color: #ffb347;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #called-number {
+                font-size: 2rem;
+            }
+
+            .board {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 8px;
+            }
+
+            .cell {
+                font-size: 1em;
+                padding: 14px 0;
+            }
+
+            button {
+                width: 160px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .board {
+                grid-template-columns: repeat(4, 1fr);
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfa9LRP-mpXqoyd3201L-wQrvDrFpQl-dERA&s"
+            alt="Infolabz Logo" />
+        <h1>INFOLABZ Diwali Celebration</h1>
+        <h2>Housie Game</h2>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h3 id="called-number">Click “Next Number” to begin!
+        </h3>
+        <div class="board" id="board"></div>
+        <button id="next-number">Next Number</button>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        ✨ Wishing you a <span>Bright & Joyful</span> Diwali from
+        <b>INFOLABZ IT Services Pvt. Ltd.</b> ✨
+    </div>
+
+    <script>
+        let numbers = Array.from({ length: 100 }, (_, i) => i + 1);
+        let calledNumbers = [];
+
+        const board = document.getElementById('board');
+        const calledDisplay = document.getElementById('called-number');
+
+        function renderBoard() {
+            board.innerHTML = "";
+            numbers.forEach(num => {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.innerText = num;
+                cell.id = `cell-${num}`;
+                board.appendChild(cell);
+            });
+        }
+
+        renderBoard();
+
+        document.getElementById('next-number').addEventListener('click', () => {
+            if (numbers.length === 0) {
+                calledDisplay.innerText = "🎉 All numbers called! Game Over! 🎉";
+                return;
+            }
+            const randomIndex = Math.floor(Math.random() * numbers.length);
+            const called = numbers.splice(randomIndex, 1)[0];
+            calledNumbers.push(called);
+            const cell = document.getElementById(`cell-${called}`);
+            cell.classList.add('active');
+            calledDisplay.innerHTML = `Next Number: <b>${called}</b>`;
+        });
+    </script>
+</body>
+
+</html>
